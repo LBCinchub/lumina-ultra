@@ -4,7 +4,6 @@
 (function () {
   if (window.__lbcUltraAiLoaded) return;
   window.__lbcUltraAiLoaded = true;
-
   var style = document.createElement('style');
   style.textContent = [
     '.lbc-ultra-btn{position:fixed;right:18px;bottom:18px;z-index:99999;background:#03130b;color:#39ff8e;border:1px solid #39ff8e;border-radius:999px;padding:12px 18px;font:600 14px/1 ui-monospace,Menlo,Consolas,monospace;cursor:pointer;box-shadow:0 0 18px rgba(57,255,142,.35)}',
@@ -19,18 +18,18 @@
     '.lbc-ultra-msg.user{align-self:flex-end;background:#0a3d22;color:#eafff2}',
     '.lbc-ultra-msg.ai{align-self:flex-start;background:#071a10;border:1px solid #134d2c}',
     '.lbc-ultra-msg.error{align-self:flex-start;background:#2b0d0d;border:1px solid #7a2b2b;color:#ffd7d7}',
+    '.lbc-ultra-contact{padding:8px 14px;border-top:1px solid #134d2c;background:#03130b;font-size:12px}',
+    '.lbc-ultra-contact a{color:#39ff8e}',
     '.lbc-ultra-form{display:flex;gap:8px;padding:12px;border-top:1px solid #134d2c;background:#03130b}',
     '.lbc-ultra-input{flex:1;background:#020b06;border:1px solid #1f7a45;border-radius:8px;color:#eafff2;padding:10px;font:inherit;resize:none}',
     '.lbc-ultra-send{background:#39ff8e;border:0;border-radius:8px;color:#02130a;font:700 14px ui-monospace,monospace;padding:0 16px;cursor:pointer}',
     '.lbc-ultra-send:disabled{opacity:.5;cursor:wait}',
   ].join('');
   document.head.appendChild(style);
-
   var btn = document.createElement('button');
   btn.className = 'lbc-ultra-btn';
   btn.type = 'button';
   btn.textContent = '⚡ LBC Ultra AI';
-
   var panel = document.createElement('div');
   panel.className = 'lbc-ultra-panel';
   panel.setAttribute('role', 'dialog');
@@ -39,20 +38,17 @@
     '<div class="lbc-ultra-head"><b>LBC ULTRA AI</b>' +
     '<button class="lbc-ultra-close" type="button" aria-label="Close">×</button></div>' +
     '<div class="lbc-ultra-msgs"></div>' +
+    '<div class="lbc-ultra-contact">Contact: <a href="mailto:Tarek@LBC.Network">Tarek@LBC.Network</a></div>' +
     '<form class="lbc-ultra-form">' +
-    '<textarea class="lbc-ultra-input" rows="2" maxlength="4000" ' +
-    'placeholder="Ask LBC Ultra AI…"></textarea>' +
+    '<textarea class="lbc-ultra-input" rows="2" maxlength="4000" placeholder="Ask LBC Ultra AI…"></textarea>' +
     '<button class="lbc-ultra-send" type="submit">Send</button></form>';
-
   document.body.appendChild(btn);
   document.body.appendChild(panel);
-
   var msgs = panel.querySelector('.lbc-ultra-msgs');
   var form = panel.querySelector('.lbc-ultra-form');
   var input = panel.querySelector('.lbc-ultra-input');
   var send = panel.querySelector('.lbc-ultra-send');
   var greeted = false;
-
   function add(text, kind) {
     var el = document.createElement('div');
     el.className = 'lbc-ultra-msg ' + kind;
@@ -61,7 +57,6 @@
     msgs.scrollTop = msgs.scrollHeight;
     return el;
   }
-
   btn.addEventListener('click', function () {
     panel.classList.toggle('open');
     if (panel.classList.contains('open')) {
@@ -81,7 +76,6 @@
       form.requestSubmit();
     }
   });
-
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var text = input.value.trim();
@@ -105,11 +99,7 @@
         if (result.data && result.data.ok && result.data.text) {
           add(result.data.text, 'ai');
         } else {
-          add(
-            (result.data && result.data.error) ||
-              'LBC Ultra AI could not reply (HTTP ' + result.status + '). Please try again.',
-            'error'
-          );
+          add((result.data && result.data.error) || 'LBC Ultra AI could not reply (HTTP ' + result.status + '). Please try again.', 'error');
         }
       })
       .catch(function () {
